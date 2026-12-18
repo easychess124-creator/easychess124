@@ -821,6 +821,15 @@
             margin-top: 20px;
         }
 
+
+        .policy-text a {
+            color: #d4af37;
+            text-decoration: underline;
+        }
+        .policy-text a:hover {
+            color: #e8c44a;
+        }
+
         /* ========== МОДАЛЬНОЕ ОКНО УСПЕШНОЙ ОТПРАВКИ ========== */
         .modal-success {
             display: none;
@@ -1249,13 +1258,13 @@
                     <div class="product-icon">♟</div>
                     <h3>Дебютный тренажёр «Шотландская партия»</h3>
                     <p>Интерактивный тренажёр для изучения дебютных систем за белых и чёрных. Запоминайте варианты, анализируйте ходы, улучшайте подготовку.</p>
-                    <a href="1/index.html" class="product-link">Открыть тренажёр →</a>
+                    <a href="1/index.html" class="product-link">Ссылка появится позже →</a>
                 </div>
                 <div class="product-card reveal-2">
                     <div class="product-icon">♟</div>
                     <h3>Французская защита</h3>
                     <p>Полный разбор французской защиты со стороны белых. Все основные системы, планы и идеи для достижения перевеса.</p>
-                    <a href="1/index.html" class="product-link">Открыть тренажёр →</a>
+                    <a href="1/index.html" class="product-link">Ссылка появится позже →</a>
                 </div>
             </div>
         </div>
@@ -1297,7 +1306,7 @@
                             </select>
                         </div>
                         <button type="submit" class="btn-submit">Отправить заявку →</button>
-                        <p class="policy-text">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных</p>
+                        <p class="policy-text">Подробнее об обработке данных — в <a href="privacy.html" target="_blank" rel="noopener">Политике обработки персональных данных</a>.</p>
                     </form>
                 </div>
             </div>
@@ -1309,8 +1318,7 @@
     <div class="container">
         <div class="footer-logo">Бычков Чесс</div>
         <div class="footer-links">
-            <a href="#">♟ chess.com</a>
-            <a href="#">Политика обработки персональных данных</a>
+            <a href="privacy.html">Политика обработки персональных данных</a>
         </div>
         <p>© 2026 Бычков Чесс. Все права защищены.<br></p>
     </div>
@@ -1320,8 +1328,8 @@
 <div class="modal-success" id="modalSuccess">
     <div class="modal-success-content">
         <div class="modal-success-icon">✅</div>
-        <div class="modal-success-title">Заявка отправлена</div>
-        <p class="modal-success-text">Свяжусь с вами в ближайшее время.</p>
+        <div class="modal-success-title">Форма пока не подключена</div>
+        <p class="modal-success-text">Сейчас форма не отправляет введённые данные. Пожалуйста, свяжитесь со мной напрямую по контактам, указанным на сайте.</p>
         <button class="modal-success-btn" id="modalSuccessBtn">Закрыть</button>
     </div>
 </div>
@@ -1389,8 +1397,8 @@
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
         
-        // Очищаем форму после отправки
-        e.target.reset();
+        // Форма пока не подключена к серверу и не отправляет данные.
+        // Не очищаем поля, чтобы введённый текст не пропал.
     });
 
     // Закрытие модального окна по кнопке

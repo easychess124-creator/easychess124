@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Владимир Бычков | Шахматный тренер</title>
+    
+    <link rel="icon" type="image/png" href="favicon.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            color: #e8e8e8;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #e8d8a3;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #d4af37;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #e8c44a;
+        }
+
+        .btn-header {
+            background: #d4af37;
+            color: #000000 !important;
+            padding: 10px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-header:hover {
+            background: #e8c44a;
+            color: #000000 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #d4af37;
+            padding: 5px;
+            line-height: 1;
+            margin-left: auto;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #0f0f0f 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: #d4af37;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 30px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #e8d8a3;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #d4af37;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #d4af37;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #a0a0a0;
+        }
+
+        .hero-image {
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 75%;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* ========== ВИДЕО-ВИЗИТКА ========== */
+        .video-section {
+            padding: 80px 0;
+            background: #0f0f0f;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            color: #e8d8a3;
+            margin-bottom: 20px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #a0a0a0;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .video-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+
+        /* ========== КАК ПРОХОДЯТ ЗАНЯТИЯ ========== */
+        .features-section {
+            padding: 80px 0;
+            background: #0a0a0a;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 35px 25px;
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 20px;
+            transition: all 0.3s;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #d4af37;
+        }
+
+        .feature-card p {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+        }
+
+        /* ========== ФОРМАТ ЗАНЯТИЙ ========== */
+        .format-section {
+            padding: 80px 0;
+            background: #0f0f0f;
+        }
+
+        .format-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .format-card {
+            background: rgba(20, 20, 20, 0.8);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.3s;
+        }
+
+        .format-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .format-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .format-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #d4af37;
+        }
+
+        .format-card p {
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+
+        /* ========== О ТРЕНЕРЕ ========== */
+        .about-section {
+            padding: 80px 0;
+            background: #0a0a0a;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 75%;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .about-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e8d8a3;
+            margin-bottom: 20px;
+        }
+
+        .about-text {
+            color: #b0b0b0;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .profile-link {
+            display: inline-block;
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .profile-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ========== ЦЕНЫ ========== */
+        .prices-section {
+            padding: 80px 0;
+            background: #0f0f0f;
+        }
+
+        .prices-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .price-card {
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.3s;
+            position: relative;
+            overflow: visible;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        /* Пульсирующая анимация для карточки с пакетами */
+        .price-card.pulse {
+            animation: pulseGlow 2.5s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .price-card.pulse:hover {
+            animation: none;
+            transform: translateY(-5px);
+            border-color: #d4af37;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                border-color: rgba(212, 175, 55, 0.3);
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.1);
+            }
+            50% {
+                border-color: rgba(212, 175, 55, 0.7);
+                box-shadow: 0 0 20px 5px rgba(212, 175, 55, 0.2);
+            }
+            100% {
+                border-color: rgba(212, 175, 55, 0.3);
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.1);
+            }
+        }
+
+        .badge-profit {
+            position: absolute;
+            top: -12px;
+            right: 24px;
+            background: #d4af37;
+            color: #000000;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 18px;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            z-index: 2;
+        }
+
+        .price-card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #d4af37;
+        }
+
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .price-amount span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #888;
+        }
+
+        .price-amount .highlight-save {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .price-list {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .price-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #b0b0b0;
+        }
+
+        .price-list li::before {
+            content: "✓";
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        .btn-dark {
+            display: inline-block;
+            background: #d4af37;
+            color: #0a0a0a;
+            padding: 12px 30px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-dark:hover {
+            background: #e8c44a;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.15);
+        }
+
+        .packages {
+            margin-top: 30px;
+        }
+
+        .package-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .package-name {
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+
+        .package-price {
+            font-weight: 700;
+            color: #d4af37;
+        }
+
+        .package-old {
+            text-decoration: line-through;
+            color: #666;
+            font-size: 0.85rem;
+            margin-left: 8px;
+        }
+
+        .package-save {
+            font-size: 0.8rem;
+            color: #28a745;
+        }
+
+        /* ========== ОТЗЫВЫ ========== */
+        .reviews-section {
+            padding: 80px 0;
+            background: #0a0a0a;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .review-card {
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .review-text {
+            font-style: italic;
+            color: #c0c0c0;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .review-author {
+            font-weight: 700;
+            color: #d4af37;
+        }
+
+        .review-source {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* ========== FAQ ========== */
+        .faq-section {
+            padding: 80px 0;
+            background: #0f0f0f;
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            padding: 20px 24px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #d4af37;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .faq-question:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .faq-question .arrow {
+            transition: transform 0.2s;
+            color: #d4af37;
+        }
+
+        .faq-question.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 24px;
+            color: #b0b0b0;
+            line-height: 1.6;
+            border-top: 1px solid transparent;
+        }
+
+        .faq-answer.show {
+            max-height: 300px;
+            padding: 0 24px 20px 24px;
+            border-top-color: rgba(212, 175, 55, 0.15);
+        }
+
+        /* ========== ПРОДУКТЫ ========== */
+        .products-section {
+            padding: 80px 0;
+            background: #0a0a0a;
+        }
+
+        .products-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            color: #e8d8a3;
+            margin-bottom: 20px;
+        }
+
+        .products-sub {
+            text-align: center;
+            color: #a0a0a0;
+            margin-bottom: 50px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .product-card {
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .product-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #d4af37;
+        }
+
+        .product-card p {
+            color: #b0b0b0;
+            margin-bottom: 20px;
+        }
+
+        .product-link {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .product-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ========== ФОРМА ЗАПИСИ ========== */
+        .contact-section {
+            padding: 80px 0;
+            background: #0f0f0f;
+        }
+
+        .contact-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            text-align: center;
+            color: #e8d8a3;
+            margin-bottom: 20px;
+        }
+
+        .contact-sub {
+            text-align: center;
+            color: #a0a0a0;
+            margin-bottom: 50px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3, .contact-form h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #d4af37;
+        }
+
+        .contact-methods {
+            margin-top: 20px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            color: #b0b0b0;
+        }
+
+        .contact-method-icon {
+            font-size: 1.3rem;
+        }
+
+        .contact-method a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #333;
+            border-radius: 12px;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-submit {
+            background: #d4af37;
+            color: #0a0a0a;
+            padding: 14px 30px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #e8c44a;
+            transform: translateY(-2px);
+        }
+
+        .policy-text {
+            font-size: 0.7rem;
+            color: #666;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* ========== МОДАЛЬНОЕ ОКНО УСПЕШНОЙ ОТПРАВКИ ========== */
+        .modal-success {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-success.active {
+            display: flex;
+        }
+
+        .modal-success-content {
+            background: #1a1a1a;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 24px;
+            padding: 45px 40px 35px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: modalSuccessFade 0.4s ease;
+        }
+
+        @keyframes modalSuccessFade {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-success-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-success-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e8d8a3;
+            margin-bottom: 12px;
+        }
+
+        .modal-success-text {
+            color: #b0b0b0;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .modal-success-btn {
+            background: #d4af37;
+            color: #000000;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-success-btn:hover {
+            background: #e8c44a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #050505;
+            color: #888;
+            padding: 50px 20px 30px;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a:hover {
+            color: #d4af37;
+        }
+
+        /* ========== АНИМАЦИЯ ПОЯВЛЕНИЯ ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-1 { transition-delay: 0.05s; }
+        .reveal-2 { transition-delay: 0.10s; }
+        .reveal-3 { transition-delay: 0.15s; }
+        .reveal-4 { transition-delay: 0.20s; }
+        .reveal-5 { transition-delay: 0.25s; }
+        .reveal-6 { transition-delay: 0.30s; }
+        .reveal-7 { transition-delay: 0.35s; }
+        .reveal-8 { transition-delay: 0.40s; }
+
+        /* ========== АДАПТИВ ========== */
+        @media (max-width: 900px) {
+            .mobile-menu-btn {
+                display: block;
+                order: 2;
+                margin-left: auto;
+            }
+
+            .header-container {
+                flex-wrap: nowrap;
+                justify-content: space-between;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #0f0f0f;
+                padding: 30px;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+                flex-direction: column;
+                gap: 20px;
+                width: 100%;
+                z-index: 1000;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 1.1rem;
+                color: #d4af37;
+            }
+
+            .btn-header {
+                text-align: center;
+                width: 100%;
+            }
+
+            .logo {
+                font-size: 24px;
+                order: 0;
+            }
+
+            .hero-grid, .about-grid, .prices-grid, .contact-grid, .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .features-grid, .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .format-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .hero-image img {
+                max-width: 100%;
+            }
+            .about-image img {
+                max-width: 100%;
+            }
+            .badge-profit {
+                top: -10px;
+                right: 16px;
+                font-size: 0.65rem;
+                padding: 4px 14px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .features-grid, .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .hero-stats {
+                gap: 20px;
+            }
+            .stat-number {
+                font-size: 1.6rem;
+            }
+            .video-wrapper iframe {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <a href="#" class="logo">Владимир<span> Бычков</span></a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">О тренере</a></li>
+                <li><a href="#lessons">Занятия</a></li>
+                <li><a href="#prices">Цены</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact" class="btn-header">Записаться</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section class="hero reveal">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-badge">Шахматный тренер · Мастер FIDE</div>
+                    <h1>Шахматный тренер <span>Владимир Бычков</span></h1>
+                    <p class="hero-description">Занимаюсь шахматами 20 лет, тренирую более 11. Онлайн‑занятия для любого уровня — индивидуально, с разбором партий и реальным прогрессом.</p>
+                    <a href="#contact" class="btn-dark">Записаться на урок →</a>
+                    <div class="hero-stats">
+                        <div class="stat"><div class="stat-number">20</div><div class="stat-label">лет в шахматах</div></div>
+                        <div class="stat"><div class="stat-number">11</div><div class="stat-label">лет тренерства</div></div>
+                        <div class="stat"><div class="stat-number">Мастер FIDE</div><div class="stat-label">чемпион сибири</div></div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="coach-photo.jpg" alt="Владимир Бычков" onerror="this.src='https://placehold.co/400x400/1a1a1a/d4af37?text=Владимир+Бычков'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ВИДЕО-ВИЗИТКА -->
+    <section class="video-section reveal">
+        <div class="container">
+            <h2 class="section-title reveal-1">Видео обо мне</h2>
+            <p class="section-sub reveal-2">Видео прикрепим позже</p>
+            <div class="video-wrapper reveal-3">
+                            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="#contact" class="btn-dark reveal-4">Записаться на урок</a>
+                <a href="1/index.html" class="btn-dark btn-outline reveal-4" style="margin-left: 15px;">Купить тренажёры</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАК ПРОХОДЯТ ЗАНЯТИЯ -->
+    <section class="features-section reveal" id="lessons">
+        <div class="container">
+            <h2 class="section-title reveal-1">Как проходят занятия</h2>
+            <p class="section-sub reveal-2">Акцент на ваш прогресс и комфорт. Каждый урок — работа над конкретными навыками с измеримым результатом.</p>
+            <div class="features-grid">
+                <div class="feature-card reveal-1">
+                    <div class="feature-icon">♟️</div>
+                    <h3>Дебют и типовые ошибки</h3>
+                    <p>Выявляем сильные и слабые стороны. Изучаем дебюты, подходящие именно вам.</p>
+                </div>
+                <div class="feature-card reveal-2">
+                    <div class="feature-icon">🏛️</div>
+                    <h3>Миттельшпиль и стратегия</h3>
+                    <p>Учимся строить планы и искать лучшие ходы. Тренируем тактику и позиционное давление.</p>
+                </div>
+                <div class="feature-card reveal-3">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Эндшпиль и техника</h3>
+                    <p>Отрабатываем ключевые окончания. Учимся доводить перевес до победы.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФОРМАТ ЗАНЯТИЙ -->
+    <section class="format-section reveal">
+        <div class="container">
+            <div class="format-grid">
+                <div class="format-card reveal-1">
+                    <div class="format-icon">💻</div>
+                    <h3>Онлайн — везде</h3>
+                    <p>Занятия проходят в SalutJazz, Teams или Яндекс Телемост. Возможна запись урока по вашему желанию.</p>
+                </div>
+                <div class="format-card reveal-2">
+                    <div class="format-icon">🤝</div>
+                    <h3>Атмосфера и поддержка</h3>
+                    <p>Лёгкая, позитивная, доступная подача материала. Я всегда на связи, помогу подготовиться к турнирам.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О ТРЕНЕРЕ -->
+    <section class="about-section reveal" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal-1">
+                    <img src="coach-about.jpg" alt="Владимир Бычков" onerror="this.src='https://placehold.co/400x480/1a1a1a/d4af37?text=Владимир+Бычков'">
+                </div>
+                <div class="reveal-2">
+                    <h2 class="about-title">Путь через сотни турниров</h2>
+                    <div style="display: flex; gap: 30px; margin-bottom: 25px; flex-wrap: wrap;">
+                        <div><strong style="color: #d4af37;">Турнирный опыт</strong><br><span style="color: #b0b0b0;">20 лет в шахматах</span></div>
+                        <div><strong style="color: #d4af37;">Тренер и наставник</strong><br><span style="color: #b0b0b0;">11+ лет тренерства</span></div>
+                        <div><strong style="color: #d4af37;">Звания</strong><br><span style="color: #b0b0b0;">Мастер FIDE</span></div>
+                    </div>
+                    <p class="about-text">В шахматах уже 20 лет. Мастер FIDE, норматив выполнил в 2017 году. Чемпион сибирского федерального округа. Мой путь в шахматах через сотни турниров, победы и поражения, и именно этот опыт я использую, чтобы глубже понимать игру и находить нестандартные решения.</p>
+                    <a href="https://lichess.org/@/Vladimir_Bychkov" class="profile-link">Профиль на Lichess.org →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЦЕНЫ -->
+    <section class="prices-section reveal" id="prices">
+        <div class="container">
+            <h2 class="section-title reveal-1">Прозрачные условия</h2>
+            <div class="prices-grid">
+                <div class="price-card reveal-2">
+                    <h3>Персональный урок</h3>
+                    <div class="price-amount">4000 ₽ <span>за 60 минут</span></div>
+                    <ul class="price-list">
+                        <li>Индивидуальная программа</li>
+                        <li>Zoom / Teams / Яндекс Телемост</li>
+                        <li>Запись занятия по желанию</li>
+                        <li>Разбор ваших партий</li>
+                    </ul>
+                    <a href="#contact" class="btn-dark">Записаться</a>
+                </div>
+                <div class="price-card pulse reveal-3">
+                    <div class="badge-profit">Выгодно 🔥</div>
+                    <h3>Пакеты занятий</h3>
+                    <div class="price-amount">от 21 600 ₽ <span class="highlight-save">экономия до 15%</span></div>
+                    <div class="packages">
+                        <div class="package-item"><span class="package-name">6 занятий</span><span><span class="package-price">21 600 ₽</span><span class="package-old">24 000 ₽</span><span class="package-save"> −10%</span></span></div>
+                        <div class="package-item"><span class="package-name">8 занятий</span><span><span class="package-price">27 840 ₽</span><span class="package-old">32 000 ₽</span><span class="package-save"> −15%</span></span></div>
+                        <div class="package-item"><span class="package-name">10 занятий</span><span><span class="package-price">33 200 ₽</span><span class="package-old">40 000 ₽</span><span class="package-save"> −15%</span></span></div>
+                    </div>
+                    <a href="#contact" class="btn-dark" style="margin-top: 20px;">Записаться на пакет</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section class="reviews-section reveal" id="reviews">
+        <div class="container">
+            <h2 class="section-title reveal-1">Что говорят ученики</h2>
+            <p class="section-sub reveal-2">Реальные отзывы с YouTube‑канала и от учеников</p>
+            <div class="reviews-grid">
+                <div class="review-card reveal-1">
+                    <p class="review-text">"Спасибо,я реально отвлеклась и ты реанимировал мой шахматный мозг"</p>
+                    <div class="review-author">Нелли</div>
+                </div>
+                <div class="review-card reveal-2">
+                    <p class="review-text">"Благодаря вам я смогла всех выиграть и наша команда заняла первое место "</p>
+                    <div class="review-author">Ирина</div>
+                </div>
+                <div class="review-card reveal-3">
+                    <p class="review-text">"Спасибо большое за ваш труд. Для Игната это очень ценно!"</p>
+                    <div class="review-author">Ирина</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section reveal" id="faq">
+        <div class="container">
+            <h2 class="section-title reveal-1">Частые вопросы</h2>
+            <div class="faq-grid reveal-2">
+                <div class="faq-item"><button class="faq-question">С какого уровня можно начинать? <span class="arrow">▼</span></button><div class="faq-answer">С любого уровня — от полного новичка до продвинутого любителя. Я подстраиваю программу под конкретного ученика.</div></div>
+                <div class="faq-item"><button class="faq-question">В каком формате проходят уроки? <span class="arrow">▼</span></button><div class="faq-answer">Полностью онлайн через Zoom, Teams или Яндекс Телемост. Интерактивная доска, разбор партий, домашние задания.</div></div>
+                <div class="faq-item"><button class="faq-question">Сколько длится занятие? <span class="arrow">▼</span></button><div class="faq-answer">Стандартное занятие — 60 минут. По договорённости можно увеличить до 90 минут.</div></div>
+                <div class="faq-item"><button class="faq-question">Как оплатить занятия? <span class="arrow">▼</span></button><div class="faq-answer">Принимаю оплату на карту, через СБП или иностранные переводы. По абонементу — предоплата за пакет.</div></div>
+                <div class="faq-item"><button class="faq-question">Есть ли скидки или абонементы? <span class="arrow">▼</span></button><div class="faq-answer">Да, при покупке пакета из 6, 8 или 10 занятий скидка от 10% до 15%.</div></div>
+                <div class="faq-item"><button class="faq-question">Можно ли перенести занятие? <span class="arrow">▼</span></button><div class="faq-answer">Можно перенести, предупредив минимум за 12 часов. В противном случае занятие считается проведённым.</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРОДУКТЫ -->
+    <section class="products-section reveal">
+        <div class="container">
+            <h2 class="products-title reveal-1">Мои шахматные продукты</h2>
+            <p class="products-sub reveal-2">Авторские тренажёры и курсы(в разработке)</p>
+            <div class="products-grid">
+                <div class="product-card reveal-1">
+                    <div class="product-icon">♟</div>
+                    <h3>Дебютный тренажёр «Шотландская партия»</h3>
+                    <p>Интерактивный тренажёр для изучения дебютных систем за белых и чёрных. Запоминайте варианты, анализируйте ходы, улучшайте подготовку.</p>
+                    <a href="1/index.html" class="product-link">Открыть тренажёр →</a>
+                </div>
+                <div class="product-card reveal-2">
+                    <div class="product-icon">♟</div>
+                    <h3>Французская защита</h3>
+                    <p>Полный разбор французской защиты со стороны белых. Все основные системы, планы и идеи для достижения перевеса.</p>
+                    <a href="1/index.html" class="product-link">Открыть тренажёр →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФОРМА ЗАПИСИ -->
+    <section class="contact-section reveal" id="contact">
+        <div class="container">
+            <h2 class="contact-title reveal-1">Ваш первый шаг к прогрессу</h2>
+            <p class="contact-sub reveal-2">Хотите на урок или есть вопросы? Заполните форму или свяжитесь напрямую.</p>
+            <div class="contact-grid">
+                <div class="contact-info reveal-1">
+                    <h3>Контакты</h3>
+                    <div class="contact-methods">
+                        <div class="contact-method"><span class="contact-method-icon">📱</span><span>Telegram: <a href="#">@Chesskinggg</a></span></div>
+                        <div class="contact-method"><span class="contact-method-icon">💬</span><span>WhatsApp: <a href="#">+7 950 981‑85‑72</a></span></div>
+                        <div class="contact-method"><span class="contact-method-icon">📧</span><span>voldemar1347@gmail.com</span></div>
+                        <div class="contact-method"><span class="contact-method-icon">📷</span><span>Instagram: <a href="#">vladimir.chess</a></span></div>
+                    </div>
+                </div>
+                <div class="contact-form reveal-2">
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group"><input type="text" placeholder="Имя *" required></div>
+                            <div class="form-group"><input type="email" placeholder="Email"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><input type="text" placeholder="Telegram (@username)"></div>
+                            <div class="form-group"><input type="tel" placeholder="Номер телефона *" required></div>
+                        </div>
+                        <div class="form-group"><textarea rows="3" placeholder="Сообщение"></textarea></div>
+                        <div class="form-group">
+                            <select>
+                                <option>Как с вами связаться? *</option>
+                                <option>Telegram</option>
+                                <option>WhatsApp</option>
+                                <option>Email</option>
+                                <option>Телефон</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-submit">Отправить заявку →</button>
+                        <p class="policy-text">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-logo">Бычков Чесс</div>
+        <div class="footer-links">
+            <a href="#">♟ chess.com</a>
+            <a href="#">Политика обработки персональных данных</a>
+        </div>
+        <p>© 2026 Бычков Чесс. Все права защищены.<br></p>
+    </div>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО УСПЕШНОЙ ОТПРАВКИ -->
+<div class="modal-success" id="modalSuccess">
+    <div class="modal-success-content">
+        <div class="modal-success-icon">✅</div>
+        <div class="modal-success-title">Заявка отправлена</div>
+        <p class="modal-success-text">Свяжусь с вами в ближайшее время.</p>
+        <button class="modal-success-btn" id="modalSuccessBtn">Закрыть</button>
+    </div>
+</div>
+
+<script>
+    // Мобильное меню
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+    // FAQ аккордеон
+    document.querySelectorAll('.faq-question').forEach(button => {
+        button.addEventListener('click', () => {
+            const answer = button.nextElementSibling;
+            const isActive = button.classList.contains('active');
+            document.querySelectorAll('.faq-question').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.faq-answer').forEach(ans => ans.classList.remove('show'));
+            if (!isActive) {
+                button.classList.add('active');
+                answer.classList.add('show');
+            }
+        });
+    });
+
+    // Плавная прокрутка
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === "#" || href === "") return;
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (navLinks.classList.contains('active')) navLinks.classList.remove('active');
+            }
+        });
+    });
+
+    // Анимация появления при прокрутке
+    document.addEventListener('DOMContentLoaded', () => {
+        const revealElements = document.querySelectorAll('.reveal');
+
+        if (revealElements.length > 0) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            revealElements.forEach(el => observer.observe(el));
+        }
+    });
+
+    // Форма — показываем красивое модальное окно
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Показываем модальное окно
+        const modal = document.getElementById('modalSuccess');
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        
+        // Очищаем форму после отправки
+        e.target.reset();
+    });
+
+    // Закрытие модального окна по кнопке
+    document.getElementById('modalSuccessBtn')?.addEventListener('click', () => {
+        const modal = document.getElementById('modalSuccess');
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+
+    // Закрытие по клику на фон
+    document.getElementById('modalSuccess')?.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) {
+            const modal = document.getElementById('modalSuccess');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+
+    // Закрытие по Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const modal = document.getElementById('modalSuccess');
+            if (modal.classList.contains('active')) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
